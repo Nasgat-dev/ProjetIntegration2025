@@ -1,0 +1,8 @@
+### GET request to example server
+GET http://localhost:8080/test
+Accept: application/json
+###
+### GET all user
+GET http://localhost:8080/users
+Accept: application/json
+###

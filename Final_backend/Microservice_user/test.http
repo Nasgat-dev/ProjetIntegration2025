@@ -1,0 +1,8 @@
+### GET request to example server
+GET http://localhost:8081/api/chat/test
+Accept: application/json
+###
+### Have all active room
+GET http://localhost:8081/api/chat/rooms
+Accept: application/json
+###

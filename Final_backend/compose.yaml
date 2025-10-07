@@ -1,0 +1,54 @@
+
+services:
+
+  user:
+    build:
+      context: ./Microservice_user
+    ports:
+      - "8080:8080"
+    environment:
+      DATASOURCE_URL: ${DATASOURCE_URL}
+      DATASOURCE_USER: ${DATASOURCE_USER}
+      DATASOURCE_PASSWORD: ${DATASOURCE_PASSWORD}
+      FRONTEND_URL: ${FRONTEND_URL}
+    depends_on:
+      - postgres
+
+  message:
+    build:
+      context: ./Microservice_msg
+    ports:
+      - "8081:8081"
+    environment:
+      DATASOURCE_URL: ${DATASOURCE_URL}
+      DATASOURCE_USER: ${DATASOURCE_USER}
+      DATASOURCE_PASSWORD: ${DATASOURCE_PASSWORD}
+      FRONTEND_URL: ${FRONTEND_URL}
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_DB: message_app
+      POSTGRES_USER: ${DATASOURCE_USER}
+      POSTGRES_PASSWORD: ${DATASOURCE_PASSWORD}
+    ports:
+      - "5432:5432"
+
+  frontend:
+    build:
+      context: ../admin-desk
+      args:
+        - SESSION_SECRET=${SESSION_SECRET}
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+    environment:
+      - SESSION_SECRET=${SESSION_SECRET}
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+
+    ports:
+      - "3000:3000"
+    depends_on:
+      - user
