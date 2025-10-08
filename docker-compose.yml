@@ -1,9 +1,8 @@
-
+version: '3.8'
 services:
 
   user:
-    build:
-      context: ./Microservice_user
+    image: lawillet/user:latest
     ports:
       - "8080:8080"
     environment:
@@ -15,8 +14,7 @@ services:
       - postgres
 
   message:
-    build:
-      context: ./Microservice_msg
+    iamge: lawillet/message:latest
     ports:
       - "8081:8081"
     environment:
@@ -39,8 +37,8 @@ services:
       - "5432:5432"
 
   frontend:
+    image: lawillet/frontend:latest
     build:
-      context: ../admin-desk
       args:
         - SESSION_SECRET=${SESSION_SECRET}
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
